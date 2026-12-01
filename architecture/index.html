@@ -1,0 +1,3810 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://hardtekpt.github.io/lmu-telemetry-docs/architecture/">
+      
+      
+        <link rel="prev" href="../developers/layout/">
+      
+      
+        <link rel="next" href="../developers/pipeline/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Architecture - LMU Telemetry</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/lmu.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="lmu-dark" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="LMU Telemetry" class="md-header__button md-logo" aria-label="LMU Telemetry" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LMU Telemetry
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option lmu-theme" data-md-component="palette">
+  
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="lmu-dark" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Dark" type="radio" name="__palette" id="__palette_0">
+    <label class="lmu-theme__opt" for="__palette_0">Dark</label>
+  
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="lmu-oled" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="OLED" type="radio" name="__palette" id="__palette_1">
+    <label class="lmu-theme__opt" for="__palette_1">OLED</label>
+  
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="lmu-light" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Light" type="radio" name="__palette" id="__palette_2">
+    <label class="lmu-theme__opt" for="__palette_2">Light</label>
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../start/install/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guide/home/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/pb/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../developers/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="LMU Telemetry" class="md-nav__button md-logo" aria-label="LMU Telemetry" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    LMU Telemetry
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/game-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/first-session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First session
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/overlay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turn on the overlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Drive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/live/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/overlay-inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay: Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/overlay-car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay: Car status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analyze
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/session-laps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session and laps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/compare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/driver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Devices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/heart-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heart rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watch companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone and tablet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/button-box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Button box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recording
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/replay-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing LMU replays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/game-audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard shortcuts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where files live
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy and network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/pb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find time against your PB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/daily-race/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prepare for a daily race
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/stint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan an endurance stint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/heart-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train with heart rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/marks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mark moments from the watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/button-box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone as a button box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse laps in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lmu-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lmu-core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One executable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        overlay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="overlay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#car-status-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Car status window
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heart-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heart rate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-companion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch companion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phone-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phone link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open items
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/lap-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lap files (Parquet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/session-folder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session folder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/settings-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    settings.json
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Protocols
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/watch-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watch protocol (BLE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/phone-link/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone link
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/overlay-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frontend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/releasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/writing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lmu-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lmu-core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One executable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        overlay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="overlay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#car-status-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Car status window
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heart-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heart rate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-companion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch companion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phone-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phone link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open items
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="architecture">Architecture</h1>
+<p>The decisions behind the code, module by module. Proof-of-concept state.</p>
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li><strong>Minimal in-game impact.</strong> The overlay runs next to the game the whole
+  session, so it has to be cheap: native egui with the glow (OpenGL) backend,
+  repainting only when new data arrives, capped at 60 fps. Measured on the
+  first build: about 0.6 % total CPU with demo data. No webviews in the overlay. If egui's
+  GPU context ever affects game frame times, fall back to Win32 + Direct2D.</li>
+<li><strong>Anti-cheat safe.</strong> Only read LMU's own shared memory (<code>LMU_Data</code>). Never
+  hook DirectX, inject DLLs, or read the game's process memory. One read-only
+  exception: aero and suspension damage, which the shared memory lacks, come
+  from the game's local web API (<code>lmu_api.rs</code>, GET requests only).</li>
+<li><strong>Game setup.</strong> Borderless/Windowed display mode (overlays can't draw over
+  exclusive fullscreen) and Settings → Gameplay → Enable Plugins ON.</li>
+</ul>
+<h2 id="lmu-core">lmu-core</h2>
+<ul>
+<li><code>bindings</code>: bindgen output for the official headers in <code>vendor/lmu-sdk</code>
+  (packed(4) structs; values from the game are never turned into Rust enums).
+  <code>tests/layout.rs</code> pins the sizes and offsets, so a header change fails loudly.</li>
+<li><code>reader::LiveReader</code>: a port of the SDK's <code>SharedMemoryUpdateWaiter</code> (wait on
+  <code>LMU_Data_HoldEvent</code>, then <code>LMU_Data_DataEvent</code>) and <code>SharedMemoryLock</code> (spin
+  lock in the <code>LMU_SharedMemoryLockData</code> mapping plus <code>LMU_SharedMemoryLockEvent</code>).
+  Under the lock it copies only the player's telemetry and scoring entries,
+  because the game's writer waits on the same lock. Opens the mapping read-only
+  and warns or fails if the mapping size doesn't match the headers.</li>
+<li><code>Snapshot</code>: the small <code>Copy</code> frame used downstream (raw and filtered inputs,
+  driver aids, speed, rpm, gear, lap distance, position, lap/sector times).
+  <code>aids</code> holds the per-frame ABS/TC intervention flags (<code>mABSActive</code>,
+  <code>mTCActive</code>; on/off only, no intensity), the in-car TC/TC slip/TC cut/ABS
+  levels (<code>None</code> when the car lacks one) and the front brake bias. Lap distance comes from scoring
+  at 5 Hz and is extrapolated with speed between scoring updates. Right after
+  the line the last scoring update can still be from the previous lap, so then
+  the distance is speed × time since the lap started; the live reader also
+  holds the distance when a scoring update would step it back by less than
+  50 m. <code>recorder::tidy_lap_distance</code> repairs laps recorded before that, on
+  read.</li>
+<li><code>session::SessionInfo</code>: the session the player is in, from the scoring
+  struct the reader already copies (no extra reads under the lock): track and
+  length, type and number (<code>mSession</code>: 0 test day, 1-4 practice, 5-8
+  qualifying, 9 warm-up, 10-13 race), phase, on track or in the garage
+  (<code>mInRealtime</code>), online, time left or lap limit, time of day, weather
+  (air/track temperature, rain, wetness, wind; cloud and grip are kept raw
+  until their scales are known), and <code>CarSetup</code> from the player's telemetry
+  (tyre compounds, fuel, brake bias, in-car electronics, ARBs). Garage setup
+  values are not in the shared memory. <code>TelemetrySource::session_info</code> is
+  <code>None</code> in the menus: the reader treats the session as over when no scoring
+  update arrived for 3 s or it sees <code>SME_END_SESSION</code>/<code>SME_UNLOAD</code> (stale
+  scoring stays in the mapping after leaving a session).</li>
+<li>Replays: when a replay loads, LMU publishes one scoring update (track,
+  session, every car with <code>mControl</code> = 3) and then nothing while it plays: no
+  telemetry, a frozen clock. The reader recognises that (every car under
+  replay control and no unload event), checking at most once a second while
+  no data events arrive, and reports the replayed session with
+  <code>Control::Replay</code> and no car. The Session page then shows only the track,
+  session, status and number of cars (the clock, car, laps and conditions
+  aren't published). <code>reader::game_running()</code> tells whether the
+  game's process exists (process list only), for when there is no shared
+  memory (game closed, or Enable Plugins off). The mapping outlives the game
+  while any reader still has it open (the app's, the overlay's), so
+  <code>connect</code>/<code>is_available</code> also require the process, and a connected reader
+  notices the exit through the game's window or, when the shared memory never
+  named it (connected during a replay or in the menus), the process list,
+  checked at most once a second.</li>
+<li><code>TelemetrySource</code> trait, implemented by <code>LiveReader</code>, <code>ReplaySource</code> (recorded
+  frames, paced by timestamp) and <code>SyntheticSource</code> (endless fake laps).
+  Everything downstream depends only on the trait, so it runs without the game.</li>
+<li><code>Snapshot</code> also carries what the lap recorder stores: heading (from <code>mOri</code>),
+  local accelerations, yaw rate, fuel, lap invalidated, and from scoring the
+  offset from LMU's centre path, the track edge and in-pits (5 Hz, last value
+  held), plus <code>wheels</code> (tyre temperatures L/C/R, pressure, wear, brake
+  temperature, ride height, suspension). Despite the SDK comments, LMU reports
+  brake temperature in kelvin and tyre tread left (1.0 = new); <code>Snapshot</code>
+  stores °C and wear (0.0 = new). Lap files carry the schema metadata
+  <code>lmu_telemetry.wheel_units</code>; files without it are converted on read.</li>
+<li><code>recorder</code> (feature <code>recorder</code>, enabled by the app): zstd Parquet, one row
+  per telemetry frame. Wheel columns are filled every 10th row (10 Hz) and null
+  in between; positions are 32-bit. Older files (fewer columns, 64-bit
+  positions) still load. <code>recorder::session::SessionRecorder</code> records only
+  while the player drives (<code>mInRealtime</code> and scoring <code>mControl</code> = local
+  player, so not in the garage, in replays or under AI control), and follows sessions
+  (new folder when track, session type/number or car changes, or the session
+  clock jumps back) and laps (<code>mLapNumber</code>; the first lap of a stint and laps
+  cut short are marked incomplete; the official lap and sector times are
+  filled in from the next scoring update; the position overall and in class
+  at the end of each lap from the session read just after it). The session's
+  <code>result</code> keeps the latest standing (place, class place, cars, cars in class,
+  grid = last place before the green flag, <code>mFinishStatus</code>). Writes
+  <code>&lt;root&gt;/&lt;YYYY-MM-DD_HHMMSS&gt;_&lt;track&gt;_&lt;session&gt;/lap_NNN.parquet</code> and
+  <code>session.json</code> (<code>SessionMeta</code>). Finished laps go to a writer thread in
+  Windows background mode (low CPU, I/O and memory priority); the frame loop
+  only copies the frame into a buffer reserved for 4 minutes of samples.
+  Encoding a lap takes about 10 ms (release). <code>LapRecorder</code> is the minimal
+  synchronous version. <code>recorder::index</code> (feature <code>index</code>):
+  DuckDB tables <code>sessions</code> and <code>laps</code>. DuckDB is compiled in (<code>bundled</code>, no
+  DLL), which takes ~10 min per feature set, so <code>index</code> is opt-in and no app
+  enables it yet. Revisit when the analysis app gets a real session browser
+  (alternative: duckdb's prebuilt <code>duckdb.dll</code> via its default <code>download-lib</code>).</li>
+<li><code>vcr</code>: reads LMU's replay files (<code>.Vcr</code>) for the replay import: the
+  header and driver list, and one driver's records (every 0.02 s: position,
+  heading, gear, rpm, applied throttle/brake, steering, yaw rate, in-pits)
+  with sector and lap crossings. The format is undocumented; the decoding
+  notes stay in the private repo (<code>docs/private/lmu-internals.md</code>, never
+  published). <code>recorder::import</code> turns a driver's records into a session
+  folder like the recorder's, with <code>SessionMeta::imported</code> (<code>ImportInfo</code>:
+  replay file and size, driver, vehicle id, 50 Hz). Lap files leave out what
+  a replay lacks (<code>Channels::Replay</code>).</li>
+</ul>
+<h2 id="one-executable">One executable</h2>
+<p><code>analysis.exe</code> is both programs. Started normally it is the Tauri app; started
+with <code>--overlay</code> it runs only the egui overlay (<code>overlay::main_with_args</code>) and
+never initialises Tauri or WebView2. The app's overlay setting (Overlays page,
+saved in <code>settings.json</code> in the app config dir) starts the overlay as a child
+process of the same exe, <code>--overlay --exit-on-stdin-eof --pos X,Y --size W,H
+--scale S --elements pedals,gear,laps,plot,aids,hr,shift --column stack|tile
+--column-items gear,speed,rpm,hr-plot ...</code>, with pipes as stdin and stdout.</p>
+<p>Both pipes carry small text lines, so the overlay never restarts for a change:</p>
+<ul>
+<li>app → overlay (stdin): <code>set --pos .. --size .. --scale .. --elements ..</code>
+  whenever the overlay settings change (<code>overlay::Layout::set_line</code>, parsed by
+  the same argument parser). Closing stdin still means "exit".</li>
+<li>overlay → app (stdout): <code>pos X,Y</code> after the window was dragged and stayed
+  put for 500 ms. The app saves it as <code>overlay_pos</code> (a backend-owned field:
+  <code>save_settings</code> keeps the stored value; only drags and <code>set_overlay_pos</code>
+  change it, so a stale page can't undo a drag).</li>
+</ul>
+<p>Sizes and positions are screen points; the overlay converts them to pixels
+with the monitor's scaling and moves/resizes its window natively, since egui
+viewport commands would be scaled by the UI zoom (<code>overlay_scale</code>).</p>
+<p>Why a child process rather than an overlay window inside the app process:</p>
+<ul>
+<li>The overlay's hard rules stay checkable: no webview in its process, and its
+  CPU/RAM can be measured on their own.</li>
+<li>A crash on either side doesn't take the other down.</li>
+<li>winit allows one event loop per process, so an in-process overlay could only
+  be hidden, never really stopped and restarted. A process is just started and
+  stopped.</li>
+<li>Cost: a second process, and settings reach the overlay as arguments (or later
+  a small IPC channel) instead of shared memory.</li>
+</ul>
+<p>Stopping: the app closes the pipe; the overlay closes its window and stops its
+data thread between frames, then exits (about 20 ms). It is never killed as the
+normal path because it may hold the game's shared-memory spin lock, which the
+game's writer waits on; the app kills it only if it hasn't exited after 3 s.
+If the app dies, the OS closes the pipe and the overlay exits the same way.</p>
+<h2 id="overlay">overlay</h2>
+<p>A data thread owns the source (live when available, demo data otherwise:
+<code>--demo LAP</code> loops that lap, which the app picks with <code>LapStore::demo_lap</code>,
+the fastest valid full lap at the most-driven track; else synthetic,
+retrying the connection every 2 s) and publishes the latest <code>Snapshot</code>.
+It also keeps the last <code>--plot-secs</code> seconds (2-60, default 10) of steering,
+throttle and brake, and with <code>--previous-lap</code> the last completed lap's inputs
+sorted by track position (an <code>Arc</code>, so a frame copies a pointer); the plot draws
+that lap faded behind the live trace, matched by lap distance. The UI
+plots to the right of the gauges in one wide, short row (at most one point per pixel column). Where TC or ABS
+intervenes, the throttle or brake trace is drawn over in orange or yellow; a
+thinned point counts as active if any sample it covers was, so short pulses
+still show.
+<code>RepaintLimiter</code> turns 100 Hz data into at most 60 repaints per second without
+dropping the last update. Window: transparent, undecorated, always on top, no
+taskbar entry. It never takes focus: <code>WS_EX_NOACTIVATE</code>, re-applied every
+frame because winit rewrites the extended style. Two optional rules hide the window (<code>win.rs</code>, <code>ShowWindow</code>):
+<code>--only-when-lmu-active</code> (LMU's window, matched by class <code>CUBERealtime</code> or
+title, not in front: a WinEvent foreground hook plus a per-frame re-check) and
+<code>--hide-when-not-driving</code> (the data thread checks <code>SessionInfo::player_driving</code>
+4 times a second: menus, garage, replay, AI). Pressing anywhere drags it;
+winit's OS move loop doesn't start on a no-activate window, so <code>win.rs</code> moves
+it by the cursor's offset with <code>SetWindowPos</code> while the button is held.</p>
+<h3 id="car-status-window">Car status window</h3>
+<p><code>--panel car</code> (<code>car.rs</code>) turns the same overlay into the car status window:
+a second overlay process the app starts with <code>--panel car --fps 10</code>
+(<code>CarOverlay</code> in <code>lib.rs</code>, its own <code>car_overlay_*</code> settings, the main
+overlay's visibility rules). Its content has a fixed size (<code>car::BASE_SIZE</code>,
+264 x 244 points) times the UI scale, so the window size always follows
+the scale. Its feed keeps no input history or laps. Everything is painted with
+shapes: the outline is traced from a Porsche 963 top view (a Catmull-Rom
+spline through half the outline, mirrored, filled as a triangle strip) with
+faint wireframe panel lines, a teardrop canopy and the rear wing.</p>
+<p>Data per tyre comes from <code>Snapshot::wheels</code>: inner-layer temperatures
+(falling back to the surface for recorded laps), <code>optimal_temp</code> for the
+colour scale, pressure, wear, brake temperature and <code>compound</code> (the first
+letter of the compound name; LMU names only the front and rear compounds, so
+each wheel's compound index is matched to one of them). <code>Snapshot::car</code>
+carries the dents (eight slots: seen live, slot 0 is the nose and 7 and 5
+the front and rear of the right side, so they go round the car), the part
+detached flag (drawn as the wing coming off, as TinyPedal does), the
+overheating flag, water and oil temperatures, battery charge and hybrid
+state. Fuel and energy laps divide what is left by the average use over the
+last 3 laps, skipping laps with a refuel.</p>
+<p>Aero and suspension damage aren't in the shared memory, so the app's
+<code>lmu_api.rs</code> reads them from the game's local web API on <code>localhost:6397</code>
+(GET only) while the car status window runs: every second, backing off to
+5 s while the answer doesn't change or the game doesn't answer, and writes
+<code>dmg AERO FL FR RL RR REPAIR</code> (or <code>dmg -</code>) on the overlay's stdin, so the
+overlay never makes web requests. Values older than 12 s are dropped. Car
+pictures and brand logos for Library → Cars come from the same server
+(<code>car_images.rs</code>), cached in <code>car_images/</code> in the app data folder and never
+bundled, since they belong to the game. Endpoint details are in
+<code>docs/private/lmu-internals.md</code>.</p>
+<h2 id="analysis">analysis</h2>
+<p>Tauri 2, and the process that owns the overlay setting (see above). The Rust side does the data work (reading Parquet, resampling by
+distance, deltas) and returns columnar arrays; the Svelte frontend plots them
+with uPlot. Commands: <code>get_settings</code>, <code>save_settings</code> (which also starts, stops or updates the
+overlay), <code>set_overlay_pos</code>, and
+<code>app_status</code> (LMU connected, overlay running; polled every 2 s for the sidebar
+lights, it only opens and closes the <code>LMU_Data</code> mapping), and <code>live_session</code>.
+<code>launch_lmu</code> starts the game through Steam (<code>steam://rungameid/2399420</code>).
+<code>game_audio.rs</code> serves <code>game_audio</code> and <code>toggle_game_audio</code> for the speaker
+button in the Home title row: it finds the game's process ids with a ToolHelp
+snapshot and mutes its Windows audio sessions (Core Audio <code>ISimpleAudioVolume</code>,
+on every active output device) without opening a handle to the game process.
+Home polls it with the live session while the game runs.
+<code>live.rs</code> runs a background thread that follows the game through
+<code>TelemetrySource</code> (reconnecting every 2 s; <code>LMU_FAKE=1</code> uses synthetic data)
+and keeps the latest <code>SessionInfo</code> and lap times, refreshed at 4 Hz; the Session
+page and the Home title-row status poll <code>live_session</code> once a second. The same
+thread records laps (setting <code>record_laps</code>, default on) into
+<code>&lt;app data&gt;/sessions</code> with <code>SessionRecorder</code>, refreshing the session info it
+passes along every 250 ms rather than per frame. It runs at above-normal
+priority (<code>reader::raise_thread_priority</code>) so Windows rarely pauses it while
+it holds the game's lock (about 1.2 µs per frame, measured; check while
+driving with <code>cargo test -p lmu-core --release -- --ignored live_reader_cost
+--nocapture</code>).</p>
+<p><code>replays.rs</code> backs the replay import (Settings → General): finds LMU in the
+Steam libraries (<code>libraryfolders.vdf</code>) and the player name in
+<code>UserDataplayerSettings.JSON</code>, lists the replays (<code>list_replays</code>; headers
+cached by name, size and date; status New, Imported (same file and size in a
+session's <code>imported</code>), Recorded (a live session of the same track and session
+started while the replay ran), NotDriven (not in the driver list, or an
+import found the player never left the garage or pits; those replays are
+remembered in <code>&lt;app data&gt;/replays_without_driving.json</code>) or Unreadable) and imports the chosen
+ones one after another on a background thread (<code>import_replays</code>,
+<code>replay_import_status</code>). The track length comes from a live recording of the
+track when there is one. The replay names neither car model nor class, so
+<code>vehicles.rs</code> builds a car catalogue from LMU's results files
+(<code>UserData\Log\Results\*.xml</code>, one per session: <code>VehFile</code> = the replay's vehicle
+id, <code>VehName</code>, <code>CarType</code>, <code>CarClass</code>; read again only when the folder changes,
+about 0.6 s for 1,000 files) and imported sessions take the game's car name,
+model and class from it. Opening the replay list repairs imported sessions the
+catalogue knows better, in place. Without a match the model and class come from a
+live session of the same car, or <code>guess_class</code> (GT3/LMP2/LMP3/GTE ids).</p>
+<p><code>results.rs</code> reads the player's result from each results file (the player by
+LMU's player name without the <code>#1234</code> suffix, since online every human is
+<code>isPlayer</code>; offline the one <code>isPlayer</code> driver): kind, start (<code>DateTime</code> of the
+session element; the file's time is its end), car, position, class position,
+cars, cars in class, grid, class grid, finish status (<code>Finished Normally</code>,
+<code>DNF</code> with its <code>DNFReason</code>, <code>DQ</code>, <code>None</code> = left before the end) and the position after each lap
+(the lap's <code>p</code>; class position from the class cars that finished that lap
+earlier). Parses are cached by file name, size and time in
+<code>&lt;app data&gt;/results_cache.json</code> (with a version, bumped when <code>RaceResult</code>
+gains a field so every file is read again). <code>race_results</code> returns them for the Driver
+page; <code>recorded_sessions</code> first gives each session without an official result
+the one of its file (same kind and car, recording started between 10 minutes
+before the session's start and the file's writing), except the session being
+recorded.</p>
+<p><code>laps.rs</code> serves the Library page from the recorded sessions: <code>recorded_sessions</code>
+(every <code>session.json</code>, newest first), <code>track_outlines</code> (one outline per track
+from its best recorded lap, world x/z, cached per lap file), <code>lap_traces</code>
+(laps resampled every 2 m from 0 to the track length, so a lap and its
+reference line up point for point; points a lap didn't cover are null) and
+<code>delete_laps</code> (removes the files and their <code>session.json</code> entries, and a
+session left empty; laps of the session still being recorded are refused).
+Lap traces also carry each corner's tyre channels (inner, middle and outer
+tread temperature, pressure, wear, brake temperature), <code>null</code> for laps imported
+from replays. Settings hold the temperature unit (°C/°F) and the tyre pressure
+unit (kPa/psi/bar); data stays in °C and kPa and the frontend converts.
+Session ids from the frontend must be plain folder names under the sessions
+directory. Maps draw world x to the right and z upwards (checked against a
+recorded Monza lap). Turns are found from the lap's path (<code>detectTurns</code> in
+<code>src/lib/turns.ts</code>: stretches tighter than a 400 m radius turning at least 15°;
+on Monza that is the 11 official turns). The page keeps the same session objects
+between polls so an open lap isn't re-rendered. A lap opens as analysis of that
+lap alone: the replay card and the trace cards, side by side when the page is at
+least 1240 px wide, stacked otherwise. The replay and the traces share the playback position (an index on the 2 m distance grid);
+hovering the traces uses a separate cursor that never moves the replay, and a
+click on a chart seeks the replay there. For large traces, switch from JSON to binary IPC
+(<code>tauri::ipc::Response</code>).</p>
+<p>The Compare page (<code>Compare.svelte</code>) puts lap A against lap B. Everything is
+measured at A's position: <code>src/lib/compare.ts</code> puts B on A's distance grid
+(both laps of a layout normally share it; otherwise B's distance is scaled to
+A's lap length), the delta is A's clock minus B's there (pinned to 0 at the
+start and the official gap at the end, where the samples stop short of the
+line), B's sector times are its clock at A's sector lines (so replay imports
+without sectors work), the replay's DELTA view colours A's line by the change
+in delta over 100 m, MINI splits the lap into 24 equal-distance pieces, and
+the corners table merges turns within 150 m and gives each group the stretch
+from halfway to the previous group to halfway to the next, so its times add up
+to the lap gap. On the TIME axis each lap is plotted against its own clock
+(<code>timeFrame</code>). <code>compare.ts</code>, <code>trace.ts</code> (trace helpers shared with the
+replays) and <code>turns.ts</code> have no runtime imports so <code>pnpm test</code> runs their unit
+tests in plain Node (type stripping); with <code>LMU_COMPARE_FIXTURE</code> set to the
+<code>lap_traces</code> JSON of two recorded Monza laps (2026-11-25 practice, laps 2 and 1) it
+also checks them against the recorded gap and sectors. The pair is remembered
+in localStorage (<code>src/lib/comparePair.ts</code>); the Laps page (two laps ticked)
+and the lap page open Compare by saving a pair there.</p>
+<p>Compare never picks a lap by itself: an empty slot opens the lap browser
+(<code>src/lib/laps/LapBrowser.svelte</code>). Its filtering and sorting live in
+<code>src/lib/lapBrowser.ts</code> (no runtime imports, unit tested): complete laps only,
+search, track, cars, date presets or a custom range, session kind, source
+(live or replay import), valid, best per session, heart rate and tyre data.
+Lap B is locked to lap A's layout, which is matched by <code>track_name</code> alone
+(replay imports report a different <code>track_length</code> each session). Filters are
+remembered per slot in localStorage. Loading is instant where it can be: the
+saved pair's traces load in parallel with the session list,
+<code>src/lib/lapCache.ts</code> keeps the last 12 lap traces (only missing laps are
+fetched; Library deletes drop them), the map outline is derived on its own so
+it never rebuilds the traces, and <code>LapStore</code> caches each parsed <code>session.json</code>
+by mtime and size. Since Dec 2026 each <code>LapMeta</code> carries <code>conditions</code>
+(in-game time of day and weather at the lap's first frame), shown by the
+Track card; older live laps fall back to the session's start weather and
+replay imports have none. Since Dec 2026 <code>LapMeta::tyres</code> also holds the front and rear
+compound names, taken at the lap's first frame and again when the car leaves
+the pits (<code>lapTyres</code> falls back to the session's start setup for older live
+laps); the tyre cards show them.</p>
+<p><code>schedule.rs</code> serves <code>daily_races</code> for the Home page: it fetches
+https://racecontrol.gg/ with ureq (rustls) and parses the server-rendered
+"Upcoming Daily Races" cards by hand (tier, name, duration, track, today's
+remaining start times in UTC; a card it can't read makes the whole parse an
+error, never a panic). It keeps the start times plus the most common gap
+between them, so the frontend projects later starts. Late in the day a card
+has one start left or none (just after midnight UTC the page lists no starts
+at all), so a race (same tier, name and track) that comes back without an
+interval or starts keeps those from the previous fetch. Results are cached in
+memory and in <code>&lt;app data&gt;/daily_races.json</code>, refetched at most every 30
+minutes, when the UTC day changes, and after the weekly reset (Tuesday 10:00
+UTC); a failed refetch keeps the cached races and reports the error
+alongside. Parser tests use <code>src-tauri/tests/fixtures/racecontrol_daily.html</code>
+and <code>racecontrol_midnight.html</code>; <code>cargo test -p analysis
+-- --ignored racecontrol --nocapture</code> checks the live page.
+racecontrol.gg doesn't list car classes, so <code>schedule.ts::raceClasses</code> infers them from race name and tier: WEC = Hypercar, LMP2, LMGT3; ELMS = LMP2, LMP3, LMGT3; beginner = a single class, LMP3 or LMGT3; Hypercar only in advanced; otherwise from class names in the race name, else blank.</p>
+<p>Frontend: <code>App.svelte</code> is the shell. Navigation goes through
+<code>src/lib/history.svelte.ts</code>: the page and its sub-state (Library view and
+drill-down, Settings tab and replay import, Driver view) are entries in the
+webview's own history (<code>pushState</code>, nothing in the URL), so the back/forward
+buttons above each page, Alt+Left/Right, mouse buttons 4/5, Esc and Android's
+back button walk one list; pages read their sub-state from <code>nav.loc</code> and push
+changes with <code>nav.sub</code>. App-wide shortcuts are mapped in <code>src/lib/shortcuts.ts</code>
+(pure, tested in <code>shortcuts.test.ts</code>); Esc goes back only when no text field,
+open menu (<code>role=listbox</code>) or dialog has it and no page marked it handled
+(Overlays deselecting calls <code>preventDefault</code>). Pages, one at a time:
+<code>Home.svelte</code> (LMU status segments in the title row; This week (<code>src/lib/driver/ThisWeek.svelte</code>: hours per day, the 12-week average in the tooltip) over Cars this week (<code>src/lib/driver/CarsWeek.svelte</code>: pie of time per car this week, top four plus Other, class tags in the legend), beside a column of Last session (<code>src/lib/LastSession.svelte</code>: one strip with the most recent recorded session, best lap, laps, time) over Recent sessions (<code>src/lib/RecentSessions.svelte</code>: the latest seven History rows, day group rows and events folded as in Library; a row, or one of an event row's P/Q/R badges for that session, calls App's <code>onopensession</code>, which opens Library on that session, the event's best-lap session for an event); then the Daily Races table, <code>src/lib/DailyRaces.svelte</code> with <code>src/lib/schedule.ts</code>: one list sorted by next start, each race with a rank tag for the Safety Rank its tier needs, <code>schedule.ts::TIER_RANK</code>, from LMU's guide: beginner open to all (Bronze), intermediate Silver, advanced Gold), <code>Session.svelte</code> with the Session panel
+<code>src/lib/SessionPanel.svelte</code>, <code>Compare.svelte</code> (two laps, see above; replay in
+<code>src/lib/laps/CompareReplay.svelte</code>), <code>Driver.svelte</code> (driving stats over 1M/3M/6M/12M/All whole calendar months; Dashboard
+view: totals strip with week streak, monthly bars (daily for 1M) by time, laps or
+distance, cars ranked by time or laps, the last 16 weeks, a weekday x hour grid
+of when you drive; Races view (<code>race_results</code>): races started in the range,
+online, offline or all, with win, podium, top 5 and DNF rates, average class
+finish and places gained, a finishes histogram (P1..P10, 11+, DNF), a per-class
+table (<code>src/lib/driver/ClassResults.svelte</code>, LMP2 and LMP2_ELMS together) and
+the race list (<code>src/lib/driver/RaceList.svelte</code>: track with flag, AI mark
+offline, grid, class result and places gained, DNF / DQ / Left with the DNF
+reason on hover, laps, best lap; 10 rows, then Show all); Licence view: driver card (name from imported replays, main
+car and track, races and wins, podiums, peak day and hour), a running-total odometer with what each month
+(week for 1M) added, and a garage treemap; maths in <code>src/lib/driver.ts</code>, tested in
+<code>driver.test.ts</code>, charts in <code>src/lib/driver/</code>; view, range and measures remembered
+in localStorage key <code>driver</code>), <code>Library.svelte</code> (one page over every recorded session, with
+shared filters (track, car, session type, live/replay, valid only, group events,
+untimed) and a totals strip, and five views: History (sessions by day,
+back-to-back sessions of the same track and car within 2 h folded into one
+event row, which ends at a race: practice or qualifying after it starts the next), Tracks (one card per LMU venue with a chip per layout; venues not
+driven yet greyed out; outlines from recorded laps or the open-data
+<code>src/lib/laps/track-outlines.json</code>, OpenStreetMap ODbL and bacinger/f1-circuits
+MIT), Cars (cards grouped by class), Records (personal best per track and car
+with a progress sparkline) and Calendar (a year heatmap with weekly totals and
+streaks); track page &gt; session &gt; lap analysis, car page with its records and
+sessions; view, filters and chosen layouts are remembered in localStorage.
+Venues and layouts are in <code>src/lib/venues.ts</code>, grouping and stats in
+<code>src/lib/library.ts</code> (both pure, tested in <code>library.test.ts</code>), views in
+<code>src/lib/library/</code>, session and lap pieces in <code>src/lib/laps/</code>, types and
+commands in <code>src/lib/laps.ts</code>),
+<code>Settings.svelte</code> (General and Devices tabs; Devices is <code>src/lib/devices/</code>: list + detail per device, <code>AddDevice.svelte</code> with QR codes from <code>qrcode-generator</code>, the settings patches in <code>src/lib/devices.ts</code>, tested in <code>devices.test.ts</code>), <code>Overlays.svelte</code> (the overlay editor: a still game shot from <code>overlay_background</code>, the overlays redrawn on canvases by <code>src/lib/overlays/render.ts</code> from the demo lap (<code>demo.ts</code>, same pick as <code>LapStore::demo_lap</code>), drag/resize/snap geometry in <code>editor.ts</code>, tested in <code>editor.test.ts</code>)). Styling follows
+<a href="../design-system/">design-system.md</a>: tokens in <code>src/styles/tokens.css</code>,
+bundled fonts, shared components in <code>src/lib</code> and <code>src/lib/ui</code>.</p>
+<p>The main window's size and position are saved on close and restored on open by
+<code>tauri-plugin-window-state</code> (it keeps them in the app config dir). Settings → General → Display → UI scale
+(<code>ui_scale</code>, 75–150 %, clamped in <code>SettingsStore::save</code>) zooms the whole webview with
+<code>setZoom</code> (permission <code>core:webview:allow-set-webview-zoom</code>); <code>App.svelte</code> applies it at start.
+Settings → General → Display → Theme (<code>theme</code>: Dark, Oled or Light) sets <code>data-theme</code> on
+<code>&lt;html&gt;</code>, which swaps the token values in <code>tokens.css</code> (<code>src/lib/theme.svelte.ts</code>;
+cached in localStorage so the window opens in it before the settings load; a
+phone follows the PC's theme). Canvas charts (<code>TraceStack</code>) read the tokens
+when they draw and redraw on a theme change; the Overlays page preview keeps
+the in-game look in every theme.</p>
+<h2 id="heart-rate">Heart rate</h2>
+<p><code>apps/watch</code> (Wear OS, Kotlin, no UI framework) reads the watch's heart rate
+sensor in a foreground service (types <code>health|connectedDevice</code>, partial wake
+lock, ongoing activity) and runs a BLE GATT server: Heart Rate service 0x180D
+(measurement 0x2A37 with the skin-contact bits, body location 0x2A38) and
+Battery 0x180F. It advertises 0x180D plus manufacturer data <code>0xFFFF "LMU" 01</code>,
+because Android rotates the watch's address and sends no name; fast advertising
+until a PC subscribes, slow after. It restarts BLE when Bluetooth comes back on.</p>
+<p>In the app, <code>src-tauri/src/heart_rate.rs</code> runs two links on the Tauri tokio
+runtime with <code>btleplug</code>, each its own task with its own adapter handle: the LMU
+watch (found by its marker; on while <code>watch.enabled</code> or while it is the heart
+rate source) and the chosen sensor (by address, on only while it is the
+source). Each scans, connects, subscribes and reconnects after 3 s; a settings
+change (a <code>tokio::sync::watch</code> of <code>HrConfig</code>) restarts only the link whose
+target changed. <code>HeartRateView</code> keeps the source's fields at the top level and
+both links under <code>watch</code> and <code>sensor</code>. It keeps only the source's latest fresh
+BPM in an atomic (stale after 5 s or without skin contact). The
+live thread copies it into <code>Snapshot::heart_rate</code> per frame (one atomic load),
+so heart rate is aligned with telemetry by construction; synthetic frames carry
+their own. The recorder writes a nullable <code>heart_rate</code> column only for laps that
+have one and <code>hr_avg</code>/<code>hr_max</code> in <code>LapMeta</code>. <code>LapTrace::heart_rate</code> is resampled
+like the other channels; the frontend shifts it by <code>heart_rate_offset</code> seconds
+on the lap clock (<code>shiftByTime</code> in <code>src/lib/trace.ts</code>) when drawing.</p>
+<p>The overlay has no Bluetooth: the app writes <code>hr &lt;bpm|-&gt;</code> on the overlay's
+stdin once a second while heart rate is on (<code>overlay::hr_line</code>), and the overlay
+falls back to the frame's own heart rate (demo data). The <code>hr</code> element shows
+a heart icon and the BPM in the gear column, with a 60 s plot under it
+(<code>--column-items hr-plot</code>), and hides when there has been no heart rate for a
+minute.</p>
+<p>The overlay's shift lights use <code>Snapshot::max_rpm</code> (LMU's rev limit); recorded
+laps don't store it, so replays and the demo use the highest RPM seen. A
+looping replay (the demo) carries session time and lap numbers on from pass to
+pass, so the previous-lap trace works there too.</p>
+<h2 id="watch-companion">Watch companion</h2>
+<p>The watch's GATT server also has a companion service
+(<code>4c4d5501-7a3c-4b8e-9d2f-6c1e0a5b3f00</code>) with four characteristics: STATE
+(write without response), EVENT and CONFIG (write) from the PC, COMMAND
+(notify) from the watch. Every packet is at most 20 bytes, so it fits the
+default ATT MTU. Layouts are in <code>src-tauri/src/companion.rs</code> and mirrored in
+<code>apps/watch/.../PcLink.kt</code>.</p>
+<p><code>heart_rate.rs</code> finds STATE and COMMAND on the watch link (never on a sensor);
+if both are there, it subscribes to COMMAND and every 250 ms writes the
+latest state and any queued events or config through <code>companion::Link</code>.</p>
+<p><code>companion.rs</code> runs a thread that every 250 ms reads <code>LiveView::frame</code> and the
+session (the live monitor's copies: no per-frame work) and keeps a <code>Tracker</code>
+per session:
+- its own 4 Hz trace of each lap (distance, time) for the delta. References:
+  the best clean recorded lap for this track and car (<code>load_pb</code> reads it from
+  the sessions folder when a session starts; beaten laps replace it), the
+  session's best clean lap, or the last clean lap (<code>WatchSettings::reference</code>);
+- sectors 1 and 2 from <code>LapTiming::current_sectors</code> as they complete, sector 3
+  with the lap, against the session's best sectors;
+- fuel and virtual-energy use averaged over the last 3 green laps, laps needed
+  to the flag in races (lap limit, or the clock plus the lap it runs out in);
+- per lap: time, clean or not, average heart rate (the summary: best,
+  consistency = standard deviation of clean laps within 107 % of the best,
+  average/peak heart rate, heart rate per lap); per stint (from leaving the
+  pits): laps for the tyre page;
+- events: new local yellow, FCY, blue, personal best (faster than the recorded
+  best), session best (faster than the game's best lap so far), sector, track
+  limits, low fuel once per stint, box this lap.</p>
+<p>Position: <code>SessionInfo::place</code>, and <code>class_place</code>/<code>class_cars</code>/<code>ahead</code>/<code>behind</code>,
+which the reader computes (<code>session::class_standing</code>) from every car's place,
+class, driver name, time and laps behind the leader (<code>CarScore</code>, 77 bytes a
+car, copied in the same lock window as the player's record, worked out after
+unlocking). Gaps go to the watch once a second (centiseconds, or laps), the
+rivals' surnames when they change. Flags
+come from the player's vehicle record and the scoring header the reader
+already copies. Virtual energy is <code>Snapshot::virtual_energy</code> (telemetry
+<code>mVirtualEnergy</code>, not recorded).</p>
+<p>The Heart rate page's line (last 60 s) and the session's peak come from the
+watch's own sensor (<code>HrStats</code>); SESSION_START resets the peak.</p>
+<p>Every 2 s it sends tyres (tread-average temperature and % left per corner,
+stint laps), and when they change: the compound, the controls' state
+(overlay, recording, reference), the session summary. Every minute:
+the next three daily races of the class driven most (from <code>ScheduleStore</code>
+and the sessions' <code>vehicle_class</code>), this week's laps, time and sessions
+(from Monday 00:00 local), and a reminder 10 minutes before the next one
+while not driving. Config (screen, one vibration bit per alert, button
+labels) is resent when the watch connects or the settings change.</p>
+<p>START LMU on the reminder sends LAUNCH_LMU, which starts LMU through Steam
+(<code>start_lmu</code>, as Home's Launch button). This week's numbers include personal
+bests (laps faster than every earlier lap for their track and car) and the
+average heart rate.</p>
+<p>Commands: Mark appends <code>{lap, distance, time}</code> to <code>marks.json</code> in the session
+folder being recorded (<code>LapTrace::marks</code> returns a lap's distances); Key <code>i</code>
+presses button <code>i</code>'s combination with <code>keys::press</code> (<code>SendInput</code> scan codes,
+60 ms hold) while the button box is on; Overlay toggles
+<code>overlay_enabled</code> and applies the overlay; Reference cycles
+<code>WatchSettings::reference</code>; Recording toggles <code>record_laps</code>; Discard lap sets
+a flag the live thread passes to <code>SessionRecorder::discard_lap</code> (the lap in
+progress is dropped and recording resumes at the next lap).</p>
+<p>The watch draws its pages on one canvas (<code>DashView</code>) in the 454 px mockup
+coordinates; events vibrate in the service (so they work with the screen
+off) and show a takeover when the app is open. Daily races and this week's
+numbers are stored in SharedPreferences for <code>RaceTileService</code>,
+<code>WeekTileService</code> (protolayout tiles, refreshed every minute) and
+four complications (<code>LmuComplication</code>: next race, PBs this week, time this
+week, heart rate).</p>
+<h2 id="phone-link">Phone link</h2>
+<p><code>remote.rs</code> serves the app to phones and tablets on the local network while
+<code>Settings::phone_enabled</code> is on (port <code>phone_port</code>, 47800). An axum server on
+Tauri's tokio runtime, started and stopped by <code>Remote::apply</code> (at start and on
+every settings save):</p>
+<ul>
+<li>the frontend's files: proxied from the Vite dev server (port 1420) in debug
+  builds, from Tauri's asset resolver otherwise;</li>
+<li><code>POST /api/pair {code}</code> trades the 6-digit code (new after each use, and
+  after 5 wrong tries) for a token, kept in <code>phone_devices.json</code> in the config
+  folder (not in the settings, which a phone can read) with a public <code>id</code>, the
+  name and <code>last_seen</code> (written at most once a minute). A device is live while
+  it has a <code>/live</code> socket open or made a request in the last 10 s;
+  <code>phone_forget_device</code> unpairs one. Add device's QR code holds
+  <code>&lt;address&gt;/?pair=&lt;code&gt;</code>, which <code>Connect.svelte</code> pairs with straight away;</li>
+<li><code>GET /app.apk</code> serves <code>phone-app.apk</code> from the config folder (copied there by
+  <code>install-phone-app.ps1</code>), for Add device's second QR code;</li>
+<li><code>POST /api/call/&lt;command&gt;</code> (Bearer token) runs the read-only Tauri commands
+  by the same names (<code>dispatch</code>): settings, status, sessions, outlines, lap
+  traces, daily races, game audio, the live feed and its commands;</li>
+<li><code>GET /live</code>, a WebSocket whose first message is <code>{"token"}</code>: every 50 ms the
+  dash frame, every 250 ms also the feed's view and new events; it takes
+  <code>{"command", "index"}</code> for the button box and the watch's controls;</li>
+<li>UDP on the same port answers <code>LMU?</code> with <code>LMU &lt;port&gt; &lt;name&gt;</code> (the Android
+  app's PC search); gzip, and permissive CORS (tokens, no cookies).</li>
+</ul>
+<p>The feed (<code>companion::Feed</code>) is the watch companion's data as JSON: the
+companion thread also runs while a network client is connected or the
+desktop Live page polled <code>live_feed</code> in the last 2 s, and fills <code>FeedView</code>
+(state, session, tyres, fuel, controls, button labels) and an event queue
+(<code>Event</code> serialises with a <code>type</code> tag). Live page commands go into the same
+queue as the watch's, so <code>handle_command</code> (mark, <code>keys::press</code>, overlay,
+reference, recording, discard) is shared. While the feed is active the live
+monitor also copies a <code>Dash</code> (gear, km/h, rpm, pedals, x/z) every 50 ms in
+its frame loop: one small struct, no extra shared-memory reads.</p>
+<p>Frontend: pages call <code>invoke</code> from <code>src/lib/api.ts</code>, which uses Tauri in the
+desktop app and HTTP to the phone link elsewhere (<code>remote</code>: no Tauri, or a
+build with <code>VITE_LMU_REMOTE=1</code>). <code>liveFeed.ts</code> polls <code>live_feed</code> (desktop) or
+follows the WebSocket (phone). Under 760 px the shell swaps the sidebar for
+<code>BottomNav</code>; a phone gets no Settings, and Live fills the screen. Vite
+proxies <code>/api</code> and <code>/live</code> to port 47800, so <code>http://localhost:1420</code> in a
+browser works as a phone does.</p>
+<p><code>apps/mobile</code> is the Android app: a Tauri 2 crate outside the workspace that
+bundles the frontend built with <code>VITE_LMU_REMOTE=1</code> (<code>dist-mobile</code>), adds a
+<code>discover_pcs</code> command (UDP broadcast) and keeps the screen on (MainActivity).
+<code>gen/android</code> is committed, edited for plain HTTP in release builds and debug
+signing. <code>scripts/install-phone-app.ps1</code> builds it (copying the library into
+<code>jniLibs</code> when the CLI can't symlink without Windows Developer Mode) and
+installs it with adb.</p>
+<h2 id="open-items">Open items</h2>
+<ul>
+<li>Watch companion: check live which mSectorFlag index is sector 1, the unit
+  of mVirtualEnergy, and that state writes keep up at 4 Hz on the watch.</li>
+<li>Heart rate: run a 1 hour wear test with the watch app (screen off, in a race
+  stint) and measure the overlay's CPU with the <code>hr</code> element on.</li>
+<li>Validate the live reader against a running game (<code>cargo test -p lmu-core -- --ignored live</code>).</li>
+<li>Recording runs in the app process, so it stops when the app is closed.</li>
+<li>Measure the recorder while driving: wake-up rate (force-feedback events
+  also wake the readers), app CPU, and frame time with recording on and off.</li>
+<li>Keep the overlay running when the app window is closed (tray icon), so the
+  webview doesn't have to stay open while racing.</li>
+<li>The web API on <code>localhost:6397</code> is used only for aero and suspension
+  damage and for car pictures and brand logos. Still to check live: whether
+  the damage values change while driving or only after a pit stop.</li>
+<li>Car status: confirm the dent slot direction with a hit on the left side,
+  and measure CPU and RAM with both overlay windows on while driving.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../developers/layout/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Repo layout">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Repo layout
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../developers/pipeline/" class="md-footer__link md-footer__link--next" aria-label="Next: Telemetry pipeline">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Telemetry pipeline
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      LMU Telemetry is an independent project, not affiliated with Studio 397 or Motorsport Games.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
