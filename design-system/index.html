@@ -1,0 +1,3690 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://hardtekpt.github.io/lmu-telemetry-docs/design-system/">
+      
+      
+        <link rel="prev" href="../developers/overlay-process/">
+      
+      
+        <link rel="next" href="../developers/testing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Design system - LMU Telemetry</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/lmu.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="lmu-dark" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#design-system-analysis-app" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="LMU Telemetry" class="md-header__button md-logo" aria-label="LMU Telemetry" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LMU Telemetry
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Design system
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option lmu-theme" data-md-component="palette">
+  
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="lmu-dark" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Dark" type="radio" name="__palette" id="__palette_0">
+    <label class="lmu-theme__opt" for="__palette_0">Dark</label>
+  
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="lmu-oled" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="OLED" type="radio" name="__palette" id="__palette_1">
+    <label class="lmu-theme__opt" for="__palette_1">OLED</label>
+  
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="lmu-light" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Light" type="radio" name="__palette" id="__palette_2">
+    <label class="lmu-theme__opt" for="__palette_2">Light</label>
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../start/install/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guide/home/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/pb/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../developers/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="LMU Telemetry" class="md-nav__button md-logo" aria-label="LMU Telemetry" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    LMU Telemetry
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/game-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/first-session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First session
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/overlay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turn on the overlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/hardtekpt/lmu-telemetry-docs/releases" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Drive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/live/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/overlay-inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay: Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/overlay-car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay: Car status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analyze
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/session-laps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session and laps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/compare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/driver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Devices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/heart-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heart rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watch companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone and tablet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/button-box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Button box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recording
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/replay-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing LMU replays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/game-audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/voice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard shortcuts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where files live
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy and network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/pb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find time against your PB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/daily-race/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prepare for a daily race
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/stint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan an endurance stint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/heart-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train with heart rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/marks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mark moments from the watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/button-box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone as a button box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse laps in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/lap-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lap files (Parquet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/session-folder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session folder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/settings-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    settings.json
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Protocols
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/watch-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watch protocol (BLE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/phone-link/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone link
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/overlay-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frontend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design system
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docs-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs site
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch app
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/releasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/writing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docs-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs site
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch app
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="design-system-analysis-app">Design system: analysis app</h1>
+<p>The look of the analysis app. Settled with the user on 2026-11-24 from
+interactive mockups. Implemented as CSS variables in
+<code>apps/analysis/src/styles/tokens.css</code>; this file and that one change together.</p>
+<h2 id="general-rules">General rules</h2>
+<ol>
+<li>Favour a clean, simple UI.</li>
+<li>Don't add subtitles or descriptive/helper text (per-setting descriptions,
+   hint lines, captions) unless the user specifically asks for it. Short
+   messages for problems (errors, something stopped) are fine.</li>
+<li>Always follow this design system for design rules and UI consistency. Use
+   its tokens and components instead of inventing new ones, and update this
+   file in the same change when the design changes.</li>
+</ol>
+<h2 id="foundations">Foundations</h2>
+<ul>
+<li><strong>Theme:</strong> Dark (default), OLED and Light, picked in Settings → General →
+  Display and set as <code>data-theme</code> on <code>&lt;html&gt;</code>. Every theme overrides the same
+  tokens, so components never check the theme; use <code>rgb(var(--color-fg-rgb) / a)</code>
+  (also <code>--color-bg-rgb</code>, <code>--color-surface-rgb</code>) for translucent fills, never a
+  literal colour. The values below are Dark's.</li>
+<li><strong>OLED:</strong> bg <code>#000000</code>, surface <code>#0A0A0B</code>, surface-2 <code>#141416</code>, line
+    <code>#232326</code>, line-2 <code>#333337</code>; text and data as Dark.</li>
+<li><strong>Light:</strong> the monochrome scheme inverted: bg <code>#F2F2F3</code>, surface
+    <code>#FFFFFF</code>, surface-2 <code>#E8E8EA</code>, line <code>#DADADD</code>, line-2 <code>#C2C2C7</code>, fg (and
+    accent) <code>#111112</code>, muted <code>#5B5B61</code>, dim <code>#909096</code>, accent-fg <code>#FFFFFF</code>.
+    Status, data, time, class and rank colours are darker versions of Dark's
+    (see <code>tokens.css</code>) to keep contrast on white; LED glow and shadows are
+    softer.</li>
+<li>The Overlays page preview (game shot plus the overlays) and QR codes keep
+    their own fixed colours in every theme.</li>
+<li><strong>Palette:</strong> monochrome. White is the accent; only data gets color.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--color-bg</code></td>
+<td><code>#0E0E0F</code></td>
+<td>window background, inputs</td>
+</tr>
+<tr>
+<td><code>--color-surface</code></td>
+<td><code>#161617</code></td>
+<td>panels, sidebar, menus</td>
+</tr>
+<tr>
+<td><code>--color-surface-2</code></td>
+<td><code>#1E1E20</code></td>
+<td>hover, raised rows</td>
+</tr>
+<tr>
+<td><code>--color-line</code></td>
+<td><code>#2C2C2F</code></td>
+<td>borders, dividers, chart grid</td>
+</tr>
+<tr>
+<td><code>--color-line-2</code></td>
+<td><code>#3C3C40</code></td>
+<td>control outlines, scrollbar</td>
+</tr>
+<tr>
+<td><code>--color-fg</code></td>
+<td><code>#EEEEEF</code></td>
+<td>text, accent (selected, on, focus)</td>
+</tr>
+<tr>
+<td><code>--color-muted</code></td>
+<td><code>#909094</code></td>
+<td>secondary text, idle controls</td>
+</tr>
+<tr>
+<td><code>--color-dim</code></td>
+<td><code>#5E5E63</code></td>
+<td>placeholders, disabled, group labels</td>
+</tr>
+<tr>
+<td><code>--color-accent-fg</code></td>
+<td><code>#0E0E0F</code></td>
+<td>text on white fills</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Status:</strong> <code>--color-success</code> <code>#3DDC84</code>, <code>--color-warning</code> <code>#FFD23F</code>,
+  <code>--color-danger</code> <code>#FF4D4D</code>. Only for messages about problems.</li>
+<li><strong>Data:</strong> speed <code>#4DA3FF</code>, throttle <code>#3DDC84</code>, brake <code>#FF4D4D</code>, steering
+  <code>#C9A3FF</code>, heart rate <code>#FF7AB6</code> (<code>--data-hr</code>), watch marks <code>#FFD23F</code> (<code>--data-mark</code>, numbered solid lines on traces). Times: session best <code>#B65CFF</code>, personal best <code>#2BD96B</code>, slower
+  <code>#FFD23F</code>, invalid <code>#8D939B</code>. Delta: gain <code>#2BD96B</code>, loss <code>#FF4D4D</code>.
+  Weather traces: track temperature <code>#FF9F1C</code> (<code>--data-track-temp</code>), air
+  temperature <code>#C9A3FF</code> (<code>--data-air-temp</code>), rain and wetness <code>#4DA3FF</code>
+  (<code>--data-water</code>, rain dashed). Light theme darkens them like the others.
+  Reference lap = same hue as the lap, dashed line.</li>
+<li><strong>Car classes:</strong> Hypercar <code>#FF4F3A</code>, LMP2 <code>#3F8CFF</code>, LMP3 <code>#E65FB4</code>, LMGT3
+  <code>#A6D930</code>, GTE <code>#FF9F1C</code> (<code>--class-*</code>). Only for class tags; picked to stay clear
+  of the session-best purple and personal-best green.</li>
+<li><strong>Type:</strong> Chakra Petch (UI and headings) and Share Tech Mono (numbers, lap
+  times, codes, tooltips), bundled in <code>src/assets/fonts</code> (SIL OFL). Headings
+  and labels are uppercase with 0.03–0.08em tracking. Scale: 11, 12, 13 (body),
+  16, 22 (page title), 34 (hero lap time) px.</li>
+<li><strong>Density:</strong> compact. 13 px body text, 28 px control height, 4 px spacing
+  grid (4, 8, 12, 16, 20, 24), 6 px default gap.</li>
+<li><strong>Corners:</strong> square (radius 0) everywhere.</li>
+<li><strong>Focus:</strong> 1 px white ring plus a soft white glow (<code>--focus-ring</code>).</li>
+<li><strong>Effects:</strong> glow only for "on" lights (<code>--glow-led</code>) and focus; menus get a
+  drop shadow (<code>--shadow-menu</code>). No gradients or rounded shapes.</li>
+<li><strong>Motion:</strong> short and quiet, one curve (<code>--ease</code>, quick start and soft
+  landing) at <code>--dur-fast</code> 120 ms, <code>--dur</code> 160 ms or <code>--dur-collapse</code> 240 ms
+  (the sidebar). A page or a Library view fades in (the shell), and every
+  panel and card (<code>.panel</code>, <code>.card</code>, <code>.tcard</code>, <code>.ccard</code>, the stat strip) rises
+  4 px as it appears (<code>.appear</code>, global in <code>base.css</code>); <code>.fade-in</code> for pictures
+  and loaded panel bodies. A stack whose whole content swaps, such as a
+  device's settings in Settings → Devices, rises in row by row (<code>.stagger</code>,
+  20 ms apart). Content still loading shows skeleton
+  blocks in its own shape (<code>.skel</code>, <code>.skel.line</code> for rows inside a panel),
+  never an empty-state text. Rows that expand slide open and closed
+  (<code>reveal</code> in <code>src/lib/motion.ts</code>). The system's reduced-motion setting
+  turns all of it off (<code>base.css</code>; <code>reveal</code> checks it too).</li>
+</ul>
+<h2 id="layout">Layout</h2>
+<ul>
+<li><strong>Shell:</strong> left sidebar plus a scrolling main area (20 px / 24 px padding,
+  14 px between blocks). Each page starts with an uppercase page title.</li>
+<li><strong>History buttons:</strong> above the page title, top left of the main area: back
+  and forward as 14 px pixel arrows in 24 × 20 px buttons, <code>--color-muted</code>,
+  white with <code>--color-surface-2</code> on hover, <code>--color-line-2</code> when there is
+  nowhere to go; tooltip below with the shortcut. Not shown under 760 px or
+  on the full-screen Live page.</li>
+<li><strong>Sidebar:</strong> 196 px open, 48 px collapsed; toggle at the bottom and Ctrl+B; 6 px between items;
+  the choice is remembered.</li>
+<li>Brand: square glyph with a cut corner and an L, beside "LMU / ANALYSIS".
+    Collapsed shows the glyph only.</li>
+<li>Items: 9 × 9 pixel icons (<code>src/lib/icons.ts</code>) and uppercase labels. The
+    active page is framed by corner brackets; hover lightens the background.</li>
+<li>Pages are grouped (Drive, Analyze). Group names show only when there is
+    more than one group; collapsed, they become divider lines.</li>
+<li>Collapsed: icons only, and hovering one shows its name in a white tooltip.</li>
+<li>Bottom: Settings, the collapse toggle, then status lights (LMU connected,
+    recording, heart rate, watch, phones; the device lights show only while
+    that device is set up and open Settings → Devices when clicked) and the
+    app version.</li>
+<li><strong>Panel:</strong> <code>--color-surface</code> with a 1 px <code>--color-line</code> border. Optional
+  uppercase title bar in <code>--color-muted</code> with a divider under it; a small
+  <code>--text-xs</code> mono value in <code>--color-dim</code> may sit on its right (<code>aside</code>).</li>
+<li><strong>Setting row:</strong> name on the left, control on the right, 1 px dividers
+  between rows, no description text.</li>
+</ul>
+<h2 id="components">Components</h2>
+<p>Built in <code>apps/analysis/src/lib/ui/</code> when first needed; follow these specs.</p>
+<ul>
+<li><strong>Toggle</strong> (built): terminal style, <code>[ OFF ]</code> / <code>[ ON  ]</code> in mono,
+  inverted (white fill) when on.</li>
+<li><strong>Checkbox</strong> (built): terminal style, <code>[ ]</code> / <code>[x]</code> in mono.</li>
+<li><strong>Radio:</strong> diamond (square turned 45°), inset diamond when selected.</li>
+<li><strong>Segmented control</strong> (built): mono labels; corner brackets frame the active option.</li>
+<li><strong>Slider:</strong> 10 blocks that fill like an LED bar, steps of 10, value in mono
+  on the right.</li>
+<li><strong>Text field</strong> (built): boxed, 1 px <code>--color-line-2</code> outline, white outline on focus, warning outline when invalid; commits on Enter or blur.</li>
+<li><strong>Picker</strong> (built): a custom dropdown for every list (never a native <code>&lt;select&gt;</code>).
+  Boxed field with a chevron. The menu is <code>--color-surface</code> with a soft glow;
+  the row under the pointer or keyboard gets corner brackets and a filled
+  diamond marks the current value. Long lists get a filter box and group
+  headings. Arrow keys, Enter and Esc work.</li>
+<li><strong>Filter menu</strong> (built, <code>src/lib/laps/FilterMenu.svelte</code>): a boxed button
+  with the label in <code>--color-dim</code> and the value in mono, white outline when
+  the filter is not at its default; opens a menu (same surface as Picker)
+  that closes on Esc or a click outside. Used in the lap browser's filter bar.</li>
+<li><strong>Range calendar</strong> (built, <code>src/lib/laps/RangeCalendar.svelte</code>): month grid
+  starting Monday, days with laps get a 3 px dot, first click starts the range
+  and the second ends it, range days <code>--color-surface-2</code>, ends white filled,
+  future days disabled.</li>
+<li><strong>Number stepper</strong> (built): <code>− value +</code> with typed input allowed, value in mono.</li>
+<li><strong>Button</strong> (built): primary = white fill, dark uppercase label; secondary = 1 px
+  <code>--color-line-2</code> outline; text-only for low-emphasis actions.</li>
+<li><strong>Table</strong> (built as the lap table, <code>src/lib/laps/LapTable.svelte</code>): 1 px row dividers, numbers right-aligned in mono, times colored
+  with the time tokens. Grouped rows (Recent sessions on Home) get a 24 px group
+  row: <code>--text-xs</code> uppercase <code>--color-dim</code> on <code>--color-bg</code>.</li>
+<li><strong>Readout list</strong> (built in the Session panel on the Session page): titled groups side by side,
+  each a list of rows with the name in <code>--color-muted</code> on the left and the
+  value in mono on the right, 1 px dividers; group titles are <code>--text-xs</code>
+  uppercase in <code>--color-dim</code>. Rows without a value are left out.</li>
+<li><strong>Sub-view</strong> (built for the replay import in Settings): a setting row's
+  button opens it in place of the page content, with a text "‹ Back" button and
+  an uppercase <code>--text-lg</code> heading. Its list is a table with checkbox rows
+  (rows that can't be picked in <code>--color-dim</code>), status in outlined mono tags,
+  a New/All segmented filter and a primary action on the right. Work in the
+  background shows as a panel with count, file, percentage and a 2 px white
+  progress line; failures are warning-coloured lines below.</li>
+<li><strong>Charts (uPlot):</strong> axis text <code>--color-muted</code> in mono, grid <code>--color-line</code>,
+  series in the data colors, axis labels uppercase.</li>
+<li><strong>Pie</strong> (built, Cars this week on Home): SVG, slices in grey steps from
+  <code>--color-fg</code> down to <code>--color-surface-2</code> (largest first, at most four plus
+  Other), 1.5 px <code>--color-surface</code> gaps, legend beside it with square swatches,
+  class tag (code), name, hours and share in mono.</li>
+<li><strong>Class tag</strong> (built, <code>ClassTag.svelte</code>): stripe style. 18 px high, 3 px left stripe in the class color,
+  <code>--color-surface-2</code> fill, <code>--color-fg</code> text in mono 11 px uppercase with 0.06em
+  tracking. Full class name (HYPERCAR, LMP2, LMP3, LMGT3, GTE); where space is
+  tight, the code (HY, P2, P3, GT3, GTE). Sits before the car name.</li>
+<li><strong>Rank tag</strong> (built, <code>RankTag.svelte</code>, Daily Races): the class tag's style with
+  the Safety Rank's stripe (<code>--rank-bronze</code> <code>#C27C4E</code>, <code>--rank-silver</code> <code>#B9BEC7</code>,
+  <code>--rank-gold</code> <code>#E8B931</code>), label <code>SR BRONZE</code> / <code>SR SILVER</code> / <code>SR GOLD</code>.</li>
+<li><strong>Session progress plot</strong> (built, <code>src/lib/laps/ProgressChart.svelte</code>, Library
+  session page): x = laps, <code>G</code> for the grid when a position trace is on. Trace
+  chips above it (Chips style, multi-select, an 8 px swatch in the trace colour
+  when on), grouped by unit with 1 px dividers; each group gets its own axis,
+  two at most (left, right), so chips of a third group go dashed and dim.
+  Lap time white line, best lap a larger session-best dot, invalid laps grey;
+  out, in and invalid laps hollow dots; values past the axis cap (110 % of the
+  best lap, 5 % for gaps) sit on the edge with an up chevron. Gap to best in
+  <code>--time-slower</code>, sectors grey with distinct dashes, positions grey (overall
+  dashed, P1 at the top), heart rate <code>--data-hr</code> (max dashed). Pit stops are
+  dotted lines (fg at 24 %); a 3 px tyre-stint strip with compound names sits
+  under the lap numbers. Hover: white cursor line with a diamond on the axis
+  and a tooltip (lap, compound, tags, every visible value); the lap's table row
+  highlights and hovering a row moves the cursor. Click or Enter opens the lap.</li>
+<li><strong>Stat strip</strong> (built, <code>src/lib/ui/StatStrip.svelte</code>, on the Library page): one panel split into equal
+  cells by 1 px dividers; each cell a <code>--text-xs</code> uppercase label in
+  <code>--color-dim</code> over a <code>--text-xl</code> mono value, unit in <code>--color-dim</code>.</li>
+<li><strong>Status segments</strong> (built, in the Home title row): right-aligned, each a 9 × 9 pixel icon
+  plus uppercase mono 12 px text (0.05em tracking), 28 px high, 12 px side padding, 8 px icon gap,
+  1 px <code>--color-line</code> dividers; <code>--color-dim</code> when idle, <code>--color-warning</code> for problems.
+  A segment can be an icon-only button (the game audio speaker, last): no frame,
+  <code>sound</code> / <code>muted</code> icon, <code>--color-danger</code> while muted, white on hover when
+  not muted, and a tooltip below naming the action.</li>
+<li><strong>Chips</strong> (built, <code>src/lib/ui/Chips.svelte</code>): a row of small mono
+  uppercase boxes with a 1 px <code>--color-line-2</code> outline; the current one filled
+  white with dark text; a disabled one dashed and dim. Used for track layouts.</li>
+<li><strong>Live page</strong> (<code>src/Live.svelte</code>): cells are panels (<code>--color-surface</code>,
+  1 px <code>--color-line</code>) on a grid with 6 px gaps; a <code>--text-xs</code> label over a
+  mono value sized to its cell (container units). Delta in the gain/loss
+  colors, best lap in session-best purple, shift lights as 10 blocks (white
+  with <code>--glow-led</code>, all <code>--data-brake</code> red at the limiter), pedal bars in the
+  throttle and brake colors, tyres as 2 × 2 tiles with a 2 px tread bar.
+  Button-box buttons are 1 px <code>--color-line-2</code> boxes with uppercase 600
+  labels, inverted while pressed; a tile that shows a value puts its label
+  top left in <code>--text-xs</code> dim, the mono value centred and sized to the tile
+  (a level's <code>/max</code> and units at half size, dim), and for switches an 8 px
+  square light top right (white with <code>--glow-led</code> when on, the value dim when
+  off); display-only tiles have the <code>--color-line</code> outline; app controls are dimmer
+  (<code>--color-line</code> outline, <code>--color-muted</code>, white when on). Layouts swipe,
+  with 7 px square page dots at the bottom. An active flag draws a 4 px border
+  in <code>--color-warning</code> or <code>--flag-blue</code> (<code>#4DA3FF</code>); an alert adds a banner in
+  its color (flag, time, <code>--data-mark</code>) for 3 s.</li>
+<li><strong>Phone shell</strong>: under 760 px a 58 px bottom bar (<code>BottomNav</code>: pixel icon
+  over a 10 px uppercase label, corner brackets on the active page) replaces
+  the sidebar; Settings stay on the PC; Live fills the screen with a back
+  arrow. The Connect screen is a heading, a boxed 48 px mono code field and a
+  primary button.</li>
+<li><strong>Library page</strong>: header with the view switcher (History | Tracks | Cars |
+  Records | Calendar, segmented) and breadcrumbs below it once a track, car or
+  session is open; then the stat strip and one filter row (pickers, segmented
+  session type and source, checkboxes). Session rows are 40 px panels: caret,
+  time, track or car, session type, conditions, laps, best (PB green, otherwise
+  session-best purple) and Δ to PB, with a side cell that opens the session.
+  An event row shows its sessions as P / Q / R boxes and the session count in
+  the side cell, and expands to 36 px sub-rows on <code>--color-bg</code>. Day group rows
+  are 24 px mono uppercase on <code>--color-bg</code>. Track cards show the outline, the
+  layout chips and personal bests by class; car cards the picture of the livery
+  driven last (an older livery's if that one has none; 5:2, <code>contain</code>; a dim pixel car until LMU has served it), the
+  brand logo (36 px square, <code>contain</code>, right of the name; the brand's <code>Dark</code>
+  logo on the Light theme where LMU has one), Distance | Time | Laps and the latest tracks with personal bests. The calendar is a 53-week grid of
+  12 px squares in five white shades over <code>--color-surface-2</code>.</li>
+<li><strong>Driver page</strong> (<code>src/Driver.svelte</code>, <code>src/lib/driver/</code>): title row with a
+  Dashboard | Races | Licence segmented control (Races adds an Online | Offline
+  | All one after it) and the range on the right. Dashboard:
+  the stat strip, then panels with a segmented measure in the header: Monthly
+  (or Daily) bars and Cars (ranked rows, class tag, share and a bar in the
+  class colour), Weekly bars and When you drive (weekday × hour dots, area =
+  time). Bars sit on a dotted grid, highlighted bars white, the rest grey.
+  Races: the stat strip (rates as percent with the count in the unit), Finishes
+  bars (P1 white) beside a Classes table (class tag, races, wins, podiums,
+  average, DNF), then the race list as a full-width table: date, track with
+  flag and a dim <code>AI</code> mark offline, class tag, grid, result <code>P3/15</code> (podiums
+  in 600 weight) or DNF / DQ / Left in an outlined mono tag, places gained in
+  the delta colours, laps, best lap.
+  Licence: a driver card (name in <code>--text-display</code> uppercase, Time / Laps /
+  Distance in 28 px mono, a 2-column field grid with 1 px dividers), then the
+  Odometer (running total stepping up at each session) and the Garage (a
+  squarified treemap of cars, top edge in the class colour).</li>
+<li><strong>Trace stack</strong> (<code>src/lib/laps/TraceStack.svelte</code>): one card per channel
+  (speed, delta, throttle, brake, steering, gear) against distance, 6 px apart,
+  sharing the cursor and one x range. No horizontal grid lines and no per-chart x
+  axis: a single distance axis card sits above them and stays in view (sticky),
+  with the selected position (distance and lap time), turn labels (close turns
+  share one, <code>T8–10</code>), sector starts and − / + / Reset zoom buttons. The selected
+  position is a white line on every chart (and a diamond on the axis) that stays
+  when the pointer leaves; a zoomed view pans to keep it in view. Zoom with Ctrl + wheel or a trackpad pinch on a
+  chart, drag a zoomed chart to pan (Shift + wheel too), double-click to reset.
+  In the charts turns are dotted lines (fg at 24 %) and sector starts dashed
+  lines (fg at 50 %) named S2/S3 at the top. Clicking a card header collapses or
+  expands it (remembered). Two cursors: the playback position (solid white line,
+  shared with the replay) and a hover cursor (dashed) that only reads values: while
+  the pointer is over the charts every visible chart shows a tooltip at the hover
+  cursor and the card headers show its values. Clicking a chart moves the playback
+  position there. Each card has a 28 px header:
+  the channel name on the left, the values at the cursor on the right (lap in
+  <code>--color-fg</code>, reference in <code>--color-dim</code>). Delta is red above zero and green
+  below; sector starts are dashed <code>--color-line-2</code> lines. Comparing (Compare
+  page): the delta card comes first (zero line, filled green below zero, red
+  above), every card overlays lap B dashed in the same data colour, and headers
+  show A and B behind a solid and a dashed line swatch, then <code>Δ</code> and A − B in
+  <code>--color-muted</code>. On the TIME axis each lap runs against its own clock.</li>
+<li><strong>Replay card</strong> (<code>src/lib/laps/LapReplay.svelte</code>): view on the left (Map:
+  whole track, line coloured by input; Follow: camera on the car, turned so it
+  drives up the screen, with an overview map; switch with a segmented control in
+  the header, remembered), a dashboard on the right (speed, gear, lap time,
+  throttle, brake, steering, turn and sector), a timeline strip
+  (speed against time, sectors, turns; click or drag to seek) and playback
+  (play, 0.5–4×; <code>Transport.svelte</code>, shared). Space plays,
+  arrow keys jump between turns. The car is a white diamond. No trails. In a
+  narrow column (beside the traces) the view sits above the dashboard. Turn
+  labels on maps sit on a small <code>--color-bg</code> box with a <code>--color-line-2</code> outline.</li>
+<li><strong>Compare replay card</strong> (<code>src/lib/laps/CompareReplay.svelte</code>): both cars on
+  lap A's clock, A a filled white diamond, B a hollow one. Views in the header
+  (remembered): DELTA (A's line green where A gains, red where it loses,
+  <code>--color-muted</code> near even), LINES (A solid white, B dashed <code>--color-muted</code>,
+  and a 200 × 150 magnifier on car A, turned so it drives up, 3 px/m, 20 m
+  scale bar), MINI (24 equal-distance mini sectors: green where A is faster,
+  red where B is, <code>--color-dim</code> within 0.01 s); the legend for the view sits on
+  the right of the header. Sector starts are ticks across the track (S2, S3).
+  Dashboard: columns A | B under <code>A · LAP n</code> / <code>B · LAP n</code> headers with solid
+  and dashed line swatches (speed, gear, throttle, brake and steering bars, the
+  same bar style for both), then the gap at the cursor in <code>--text-display</code>
+  (gain/loss coloured) and turn · sector. Playback bar: play, clock, a scrub bar
+  (2 px line, white fill, diamond head), 0.5–4×.</li>
+<li><strong>Compare page</strong>: title row with the track and a DIST | TIME segmented
+  control; a lap-slot panel (A and B slot buttons with an <code>A</code> filled / <code>B</code>
+  dashed badge, line swatch, time, lap details and a chevron that opens the lap
+  browser; ⇄ swap button; A − B gap in 26 px mono, gain/loss coloured). Rail
+  layout at 1100 px and wider: a side column (<code>clamp(420px, 32%, 600px)</code>) with
+  the replay, a Tyres panel (two compact tyre views side by side, headed
+  <code>A · Lap n</code> and <code>B · Lap n</code>; each tyre shows its name and compound, the
+  average temperature, pressure and wear) and the Track card; a main column with the
+  summary table (A, B, Δ A − B: lap time, sectors, top and min speed, Δ cells
+  gain/loss coloured), the trace stack and the Corners panel (Order | Time
+  lost; turn, min speeds, braking points, time Δ and a centred gain/loss bar; a
+  click seeks there). Narrower, everything stacks in one column: slots,
+  summary, replay, traces, tyres, track, corners. Skeleton blocks show while
+  traces load. The lap page uses the same rail (replay, tyre card and Track
+  card beside the traces).</li>
+<li><strong>Lap browser</strong> (<code>src/lib/laps/LapBrowser.svelte</code>, opens under the slots):
+  a filter bar (search, Track (locked to A's layout for B), Car (multi-select
+  grouped by class with lap counts, <code>Same as A</code> for B), Date (Any, 7 days, 30
+  days, Custom with the range calendar), Session and Source, then checks:
+  Valid, Best per session, Heart rate, Tyre data; lap count, Reset and ×).
+  Table: A and B diamond radios, lap, time, Δ A, car with class tag, track (A
+  only), session, date, source with a <code>TYRES</code> tag; sortable headers, 200 rows
+  then <code>Show all N</code>. A row click sets that slot and closes; the radios set a
+  slot and keep it open.</li>
+<li><strong>Track card</strong> (<code>src/lib/laps/TrackCard.svelte</code>): weather, track and air
+  temperature (settings unit), wetness, wind and in-game track time (HH:MM).
+  One lap: a 3 × 2 grid of cells (label in <code>--color-dim</code>, value in mono
+  <code>--text-lg</code>); two laps: a table with A and B columns. Missing values show
+  <code>-</code> in <code>--color-dim</code>.</li>
+<li><strong>Tyre card</strong> (<code>src/lib/laps/TyreCard.svelte</code>, below the replay): top view of
+  the car at the playback position (a GT coupé for GT3/GTE, a prototype for the
+  other classes; smooth monochrome bodywork, the body outline drawn over the tyres
+  like fenders); each tyre split into outer, middle and inner
+  bands coloured by tread temperature (blue ≤ 50 °C, green 75–95 °C, yellow 110 °C,
+  red ≥ 125 °C; scale in the header), with the tyre name and compound, the average, the three temperatures,
+  pressure, wear and brake temperature beside it in the units from Settings →
+  General → Units. Laps from replays show a one-line "No tyre data" message.</li>
+<li><strong>Overlays page</strong> (<code>src/Overlays.svelte</code>, <code>src/lib/overlays/</code>): title, then
+  the preview with a toolbar above it and a 320 px sidebar on the right. Toolbar
+  (40 px, <code>--color-surface</code>): display picker when there are several screens,
+  then on the right <code>[x] Snap</code>, <code>[ ] Grid</code> (160 pt), Reset (the selected
+  overlay, or all with nothing selected) and a full view button (the page
+  covers the window; Esc leaves). The preview is the display at its aspect
+  ratio: a still game shot (<code>object-fit: cover</code>) with the overlays drawn in
+  their own in-game style (not the app's) at their real place and size, playing
+  the demo lap. The selected overlay gets white corner brackets 4 px outside,
+  8 px white square handles (all eight for Inputs, corners for Car status, which
+  keeps its shape) and a white mono tag above it with X, Y and size. Snapping
+  shows dashed white guide lines. An overlay that is off is drawn at 28 %
+  opacity with a dashed outline. Under the preview a row of two panels:
+  Overlays (Inputs and Car status rows with their toggle on the right; the row
+  whose options show gets corner brackets and <code>--color-surface-2</code>) and General.
+  The page itself never scrolls: the preview shrinks to fit and the sidebar
+  scrolls on its own. Sidebar: the shown overlay's panels (the selected one, else
+  the last selected), starting with one named after it: Position, Size and
+  Scale (%) (the same 50–250 % stepper for both overlays; Car status keeps its
+  shape, so its size steps with the scale), then Elements and so on.</li>
+<li><strong>Devices</strong> (Settings → Devices, <code>src/lib/devices/</code>): a 300 px list panel
+  and the selected device's panel beside it (stacked under 900 px). List: mono
+  group labels (Watch, Heart rate sensors, Phones and tablets), 44 px rows with
+  a 6 × 6 status light (white glow when connected), the name, a mono xs sub line
+  and a mono xs state on the right (BPM, CONNECTED, IDLE, LIVE, time since
+  seen); the selected row gets <code>--color-surface-2</code> and a 2 px white bar on the
+  left; the heart rate source carries an <code>HR</code> tag outlined in <code>--data-hr</code>. A
+  full-width <code>+ Add device</code> button closes the list. Detail: a head with the
+  uppercase name, a mono state line and, for the source, the BPM in
+  <code>--data-hr</code> (28 px mono), then setting rows; Forget is a text button in the
+  last row. Add device is a 560 px sheet over a dark scrim (Esc or a click
+  outside closes it): three kind tabs (the selected one lighter on
+  <code>--color-surface-2</code>), then the pairing: for phones a 148 px QR code (black on
+  white with a quiet zone), the code (30 px mono, spaced) and the address, plus
+  a 96 px QR code for the Android app when the PC has it; scan results as
+  setting rows with RSSI and Add.</li>
+<li><strong>Tooltip</strong> (built, <code>src/lib/ui/Tooltip.svelte</code>): white box, dark mono
+  uppercase text, small diamond pointer, square corners; fixed-positioned to the
+  right of, below or above its anchor. Used by the collapsed sidebar and the
+  Daily Races Next/In cells (the next four starts, time and countdown).</li>
+</ul>
+<h2 id="docs-site">Docs site</h2>
+<p>The docs site (<code>mkdocs.yml</code>, <code>docs/stylesheets/lmu.css</code>) uses the same tokens,
+fonts and themes (Dark, OLED, Light as a text switch in the header), square
+corners, corner brackets on the active tab and nav item, admonitions as panels
+with a mono title bar, and mono table headers. Prose is 15 px for reading;
+pages open with their title and no subtitle.</p>
+<h2 id="references">References</h2>
+<p>Mockups used to make these choices (claude.ai artifacts):
+base options https://claude.ai/artifact/VrmXAas86ZerD7WCm176S8,
+input controls https://claude.ai/artifact/RMYPMVzDo6dAHmFwsgijeU,
+sidebar https://claude.ai/artifact/VFpERah2WQBA4GtELWtfh1,
+saved laps page and class tags https://claude.ai/artifact/KsoKhwS7QuB7iUU9KdCJhJ.</p>
+<h2 id="watch-app">Watch app</h2>
+<p>Same fonts on a round 454 px canvas (<code>apps/watch</code>, <code>DashView</code>), in an OLED
+theme of the tokens: true black background, no filled panels (1–3 px outlines
+only), a <code>#1A1A1C</code> ring track and every colour a step dimmer than the PC app's
+(fg <code>#E6E6E8</code>, gain <code>#22C25E</code>, loss <code>#E84545</code>, warning <code>#E8C03A</code>), so few
+pixels are lit. Monochrome; color only for data: delta gain/loss, sector best (green) or
+slower (yellow), tyre temperature bands, heart rate, flag colors. Pages:
+Status (BPM in mono 120, [ START ] / [ STOP ]), Race (position, lap, delta in
+mono 104 as the one big number, last lap, fuel laps, heart rate; the bezel
+ring fills with the lap and takes the flag's or sector's color), Gaps (class position in mono 72, then three rows: car ahead, YOU,
+car behind, gap red ahead and green behind), Heart rate (BPM in mono 104
+in heart-rate pink, the session's max, a 60 s line), Fuel (laps
+left in mono 124, energy ring, an outlined status chip with coloured text: yellow short, green finish, red
+box), Tyres (four corner cells from above, a temperature strip on each),
+Controls (a 2 × 2 grid of 125 × 102 outlined tiles with stroke icons, a 3 px white outline and white content when on, grey otherwise;
+Discard lap as text below, Discard asks for a second tap), button box (2-column
+grid of outlined buttons) and Summary (best lap in PB green, heart rate per
+lap as bars). Page dots at the bottom. Touch feedback: a 30 ms pulse on a page change, 45 ms
+on an action button, both shorter than any alert pattern. Flag and fuel takeovers are a 28 px ring in the flag
+color (yellow, blue <code>#3A80E8</code>, FCY; fuel alerts yellow, box red) with the title in that colour in
+Chakra Petch, the rest white; best laps a ring: green personal best, purple session best,
+the daily race reminder (with a white-outlined START LMU and a grey
+LATER button; it closes itself after a minute untouched); Tiles and the complication use the same
+colors with the system font. Settings → Devices → LMU watch: one row per
+setting, the delta reference as a segmented control, the alerts as a 3-column
+grid of checkboxes with short labels, button-box rows hold a label field, a
+mono keys field and Remove.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../developers/overlay-process/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overlay process">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overlay process
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../developers/testing/" class="md-footer__link md-footer__link--next" aria-label="Next: Testing and CI">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Testing and CI
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      LMU Telemetry is an independent project, not affiliated with Studio 397 or Motorsport Games.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
